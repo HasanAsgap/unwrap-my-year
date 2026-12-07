@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unwrap My Year — your year, retold by an AI agent</title>
+  <meta name="description" content="Paste your year's moments and an AI agent retells your 2026 as a story you can share. No login. No storage. Built for Netlify Unwrapped." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app">
+    <!-- Screen 1: input -->
+    <section id="screen-input" class="screen">
+      <header>
+        <h1>Unwrap My Year</h1>
+        <p class="tagline">Spotify Wrapped knows your music. GitHub Wrapped knows your commits.
+        This one knows <em>your actual year</em> — because you tell it.</p>
+      </header>
+      <label for="moments">What happened this year?</label>
+      <textarea id="moments" rows="10" placeholder="January: quit my job to build an app…
+February: first user signed up. It was my mum…
+March: rewrote the whole backend at 3am…"></textarea>
+      <div class="chips">
+        <button data-sample="maya">A year of building</button>
+        <button data-sample="dani">A year of learning</button>
+        <button data-sample="sari">A year of family</button>
+      </div>
+      <button id="unwrap-btn" class="primary">Unwrap my year →</button>
+      <button id="try-sample-btn" class="secondary">Try Maya's year, no typing</button>
+      <p class="privacy">Your words are sent once to the AI to write your story, and never stored. No login, no account.</p>
+    </section>
+
+    <!-- Screen 2: unwrapping (loading) -->
+    <section id="screen-loading" class="screen hidden">
+      <div class="unwrap-anim">✦</div>
+      <p id="loading-line">Reading your year…</p>
+    </section>
+
+    <!-- Screen 3: story cards -->
+    <section id="screen-story" class="screen hidden">
+      <p id="draft-banner" class="draft-banner hidden">AI Gateway unreachable — this is a draft built from your own words.
+        <button id="retry-ai" class="link-btn">Try the full AI story again</button></p>
+      <div id="progress"></div>
+      <div id="cards"></div>
+      <div class="story-actions">
+        <button id="prev-card">← Back</button>
+        <button id="next-card">Next →</button>
+      </div>
+      <div class="share-actions">
+        <button id="copy-link">Copy story link</button>
+        <button id="download-card">Download card (PNG)</button>
+        <button id="again">Unwrap another year</button>
+      </div>
+    </section>
+
+    <!-- Screen 4: error -->
+    <section id="screen-error" class="screen hidden">
+      <h2>The wrapping paper tore.</h2>
+      <p id="error-msg">Something went wrong. Your year deserves a second try.</p>
+      <button id="retry-btn" class="primary">Try again</button>
+    </section>
+  </main>
+  <footer>
+    <p>Built for Netlify Unwrapped, Track 2 (year in review). Powered by the Netlify AI Gateway — every word of your story is written through it.</p>
+  </footer>
+  <script src="vendor/lz-string.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

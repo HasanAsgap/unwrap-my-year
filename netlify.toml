@@ -1,0 +1,13 @@
+# Netlify config — Unwrap My Year (Track 2, Netlify Unwrapped)
+# Free credit-based plan only. No build-time AI calls (gateway credentials
+# are runtime-only): the frontend is a static build; the AI runs in the
+# Function at request time.
+
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
