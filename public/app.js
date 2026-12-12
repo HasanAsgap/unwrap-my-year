@@ -36,12 +36,53 @@ October: my mother turned 60. We cooked her favourite meal, all of us.
 December: the kids made paper snowflakes for the window. The flat looks ridiculous. I love it.`,
 };
 
+// One-click demo personas: a judge taps a chip and the full story runs —
+// no typing, no thin input. Each persona is a different lane of year.
+const PERSONAS = {
+  chaotic: `January: quit my design job on a Tuesday. No plan, just a whiteboard and spite.
+February: launched version one at 2am. It crashed when 11 people signed up. Eleven.
+March: rebuilt the whole thing in a weekend fueled by instant noodles and a grudge.
+April: a stranger paid $12. I framed the notification. Not joking.
+May: pitched 30 people, got 29 nos and one "send me the deck" that changed everything.
+June: hired my best friend. We fought about fonts for a week. Still friends.
+August: viral post, 40,000 signups overnight, servers held, I did not sleep for 31 hours.
+September: first churn wave. Read every exit survey like breakup letters.
+October: shipped the feature users begged for. Revenue doubled in nine days.
+November: moved into a real office. It has one plant and unlimited confidence.
+December: 9,000 paying users, a team of five, and I still deploy on Fridays. Chaos, but ours.`,
+  comeback: `January: started the year quietly, after the hardest December of my life.
+February: walked every morning before sunrise. Just me and the cold air.
+March: called an old friend I had avoided for two years. We talked for three hours.
+April: planted tomatoes on the balcony. Most died. Two survived. So did I.
+May: went back to work part-time. Small steps, shaky hands, kind colleagues.
+June: finished the course I abandoned last year. Cried at the certificate.
+July: swam in the sea for the first time in five years. Laughed out loud, alone.
+September: cooked Sunday lunch for my parents again. Mum said it tasted like before.
+October: ran 5k without stopping. Slow, steady, mine.
+November: said yes to a trip with friends. Slept under stars, felt like myself.
+December: not the year I planned. The year I came back. Quietly, completely.`,
+  plottwist: `January: got promoted. Corner desk, big title, five-year plan locked in.
+March: the company folded overnight. Packed my desk into one cardboard box.
+April: took a "temporary" job at my uncle's bakery. Burnt the first 200 croissants.
+May: a customer filmed my terrible latte art. It went mildly viral for the wrong reasons.
+June: started a tiny weekend stall selling sourdough. Sold out by 9am, three weeks straight.
+July: my old boss called with a bigger offer. I said no. My hands shook for an hour.
+August: signed a lease on a corner shop. The same street as my old office.
+September: hired two bakers, one of them my former intern. Full circle.
+October: local paper called us "the plot twist bakery". Queue around the block.
+November: paid off the loan I took in March. Every cent, early.
+December: I wake at 4am, smell of bread, zero regrets. Best plot twist of my life.`,
+};
+
 const $ = (id) => document.getElementById(id);
 const LZ = window.LZString;
 
 let currentStory = null;
 let cardIndex = 0;
 let cardCount = 0;
+let navDir = 1; // 1 = forward, -1 = back: drives slide-fade direction
+const reducedMotion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const GRADIENTS = [
   'linear-gradient(135deg,#ff5c39,#ff9a3d)',
@@ -132,29 +173,53 @@ function buildOfflineStory(momentsText) {
   };
 }
 
-const LOADING_LINES = [
-  'Reading your year…',
-  'Picking the five moments that mattered…',
-  'Naming your themes…',
-  'Minting your awards…',
-  'Charting the mood arc…',
-  'Writing your 2027 quests…',
-];
-
-function setLoadingStep(i) {
-  $('loading-line').textContent = LOADING_LINES[i % LOADING_LINES.length];
-  $('loading-fill').style.width = ((i + 1) / LOADING_LINES.length) * 100 + '%';
-  [...$('loading-steps').children].forEach((d, j) => d.classList.toggle('on', j <= i));
+// Staged latency copy: while the gateway writes, the loading line reflects
+// the user's OWN words back every ~1.2s, so the wait feels like reading,
+// not loading. Snippets are extractive only (same rule as the offline draft).
+function buildLoadingLines(moments) {
+  const stripMonth = (s) => s.replace(/^(january|february|march|april|may|june|july|august|september|october|november|december)[:\s-]+/i, '');
+  const snips = String(moments || '')
+    .split(/\r?\n/)
+    .map((l) => stripMonth(l.replace(/^[-•*\d.)\s]+/, '').trim()))
+    .filter((l) => l.length > 12)
+    .map((l) => (l.length > 52 ? l.slice(0, 51).trimEnd() + '…' : l));
+  const pick = (f) => snips.length ? snips[Math.min(snips.length - 1, Math.floor(f * snips.length))] : null;
+  const lines = ['Reading your year…'];
+  const a = pick(0), b = pick(0.35), c = pick(0.65), d = pick(0.95);
+  if (a) lines.push('“' + a + '” — noted. That one matters.');
+  lines.push('Picking the five moments that mattered…');
+  if (b) lines.push('Still thinking about “' + b + '”…');
+  lines.push('Naming your themes…');
+  if (c) lines.push('“' + c + '” — award material, surely.');
+  lines.push('Minting your awards…');
+  if (d) lines.push('And that ending: “' + d + '”');
+  lines.push('Charting the mood arc…', 'Writing your 2027 quests…');
+  return lines;
 }
 
+let loadingLines = buildLoadingLines('');
+function setLoadingStep(i) {
+  $('loading-line').textContent = loadingLines[i % loadingLines.length];
+  const frac = Math.min((i + 1) / loadingLines.length, 0.96);
+  $('loading-fill').style.width = frac * 100 + '%';
+  [...$('loading-steps').children].forEach((d, j) =>
+    d.classList.toggle('on', j < Math.ceil(frac * 6)));
+}
+
+let inFlight = false; // double-submit lock: one gateway call at a time
 async function unwrap(moments) {
+  if (inFlight) return;
+  inFlight = true;
+  document.querySelectorAll('#unwrap-btn, #try-sample-btn, .personas button')
+    .forEach((b) => { b.disabled = true; });
+  loadingLines = buildLoadingLines(moments);
   show('screen-loading');
   let lineIdx = 0;
   setLoadingStep(0);
   const ticker = setInterval(() => {
-    lineIdx = Math.min(lineIdx + 1, LOADING_LINES.length - 1);
+    lineIdx = Math.min(lineIdx + 1, loadingLines.length - 1);
     setLoadingStep(lineIdx);
-  }, 2200);
+  }, 1200);
   try {
     const res = await fetch('/api/unwrap', {
       method: 'POST',
@@ -172,6 +237,9 @@ async function unwrap(moments) {
     renderStory(buildOfflineStory(moments), true);
   } finally {
     clearInterval(ticker);
+    inFlight = false;
+    document.querySelectorAll('#unwrap-btn, #try-sample-btn, .personas button')
+      .forEach((b) => { b.disabled = false; });
   }
 }
 
@@ -219,7 +287,22 @@ function renderStory(story, isDraft) {
       if (c.pre) bodyEl.style.whiteSpace = 'pre-line';
       article.appendChild(bodyEl);
     }
-    article.addEventListener('click', () => nextCard());
+    article.addEventListener('click', () => { if (!swipeHandled) nextCard(); });
+    // Foil tilt: pointer position feeds CSS vars (sheen + slight rotate).
+    article.addEventListener('pointermove', (e) => {
+      if (reducedMotion() || e.pointerType !== 'mouse') return;
+      const r = article.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      article.style.setProperty('--mx', (x * 100) + '%');
+      article.style.setProperty('--my', (y * 100) + '%');
+      article.style.setProperty('--ry', ((x - 0.5) * 7) + 'deg');
+      article.style.setProperty('--rx', ((0.5 - y) * 7) + 'deg');
+    });
+    article.addEventListener('pointerleave', () => {
+      article.style.setProperty('--rx', '0deg');
+      article.style.setProperty('--ry', '0deg');
+    });
     wrap.appendChild(article);
   });
   cardCount = cards.length;
@@ -230,6 +313,23 @@ function renderStory(story, isDraft) {
   // story with zero AI calls.
   history.replaceState(null, '', '#s=' + LZ.compressToEncodedURIComponent(JSON.stringify(story)));
   show('screen-story');
+  ribbonPop();
+}
+
+// Light confetti burst when the story lands (skipped for reduced motion).
+function ribbonPop() {
+  if (reducedMotion()) return;
+  const colors = ['#ff5c39', '#ff9a3d', '#7c5cff', '#00b39a', '#ff3d81'];
+  for (let i = 0; i < 26; i++) {
+    const p = el('span', null, 'confetti');
+    p.style.background = colors[i % colors.length];
+    p.style.left = (8 + Math.random() * 84) + 'vw';
+    p.style.animationDelay = (Math.random() * 0.25) + 's';
+    p.style.setProperty('--drift', (Math.random() * 90 - 45) + 'px');
+    p.style.setProperty('--spin', (Math.random() * 540 - 270) + 'deg');
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1900);
+  }
 }
 
 function updateProgress() {
@@ -245,29 +345,45 @@ function updateProgress() {
     d.type = 'button';
     d.setAttribute('aria-label', 'Go to card ' + (i + 1) + ' of ' + cardCount);
     if (i === cardIndex) d.setAttribute('aria-current', 'true');
-    d.addEventListener('click', () => { cardIndex = i; updateProgress(); });
+    d.addEventListener('click', () => { navDir = i >= cardIndex ? 1 : -1; cardIndex = i; updateProgress(); });
     dots.appendChild(d);
   }
   $('card-counter').textContent = 'Card ' + (cardIndex + 1) + ' of ' + cardCount;
   const cards = $('cards').children;
   for (let i = 0; i < cards.length; i++) {
     cards[i].style.display = i === cardIndex ? 'block' : 'none';
-    cards[i].classList.remove('active');
+    cards[i].classList.remove('active', 'enter-next', 'enter-prev');
   }
   if (cards[cardIndex]) {
     void cards[cardIndex].offsetWidth; // restart enter animation
-    cards[cardIndex].classList.add('active');
+    cards[cardIndex].classList.add('active', navDir >= 0 ? 'enter-next' : 'enter-prev');
   }
   $('prev-card').disabled = cardIndex === 0;
   $('next-card').textContent = cardIndex === cardCount - 1 ? 'Finish' : 'Next →';
 }
 
 function nextCard() {
-  if (cardIndex < cardCount - 1) { cardIndex++; updateProgress(); }
+  if (cardIndex < cardCount - 1) { navDir = 1; cardIndex++; updateProgress(); }
 }
 function prevCard() {
-  if (cardIndex > 0) { cardIndex--; updateProgress(); }
+  if (cardIndex > 0) { navDir = -1; cardIndex--; updateProgress(); }
 }
+
+// Swipe left/right on the card stack (touch), click suppressed after swipe.
+let swipeHandled = false;
+let touchX = null;
+$('cards').addEventListener('touchstart', (e) => {
+  touchX = e.changedTouches[0].clientX;
+}, { passive: true });
+$('cards').addEventListener('touchend', (e) => {
+  if (touchX == null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  touchX = null;
+  if (Math.abs(dx) < 42) return;
+  swipeHandled = true;
+  setTimeout(() => { swipeHandled = false; }, 350);
+  if (dx < 0) nextCard(); else prevCard();
+}, { passive: true });
 
 function downloadCard() {
   if (!currentStory) return;
@@ -338,8 +454,14 @@ $('unwrap-btn').addEventListener('click', () => {
 
 $('try-sample-btn').addEventListener('click', () => unwrap(SAMPLES.maya));
 
-document.querySelectorAll('.chips button').forEach((b) => {
-  b.addEventListener('click', () => { $('moments').value = SAMPLES[b.dataset.sample] || ''; });
+// One-click demo personas: fill the box (so retry works) and run instantly.
+document.querySelectorAll('.personas button').forEach((b) => {
+  b.addEventListener('click', () => {
+    const text = PERSONAS[b.dataset.persona] || '';
+    if (!text) return;
+    $('moments').value = text;
+    unwrap(text);
+  });
 });
 
 $('retry-btn').addEventListener('click', () => show('screen-input'));
@@ -356,6 +478,20 @@ $('copy-link').addEventListener('click', async () => {
   }
 });
 $('download-card').addEventListener('click', downloadCard);
+$('copy-blurb').addEventListener('click', async () => {
+  if (!currentStory) return;
+  const award = (currentStory.awards || [])[0];
+  const blurb = 'My 2026, unwrapped: “' + currentStory.headline + '”' +
+    (award ? ' I even won ' + award.name + '.' : '') +
+    ' Tell it your year and it writes your story: ' + location.href;
+  try {
+    await navigator.clipboard.writeText(blurb);
+    $('copy-blurb').textContent = 'Blurb copied!';
+    setTimeout(() => { $('copy-blurb').textContent = 'Copy share blurb'; }, 2000);
+  } catch {
+    prompt('Copy your share blurb:', blurb);
+  }
+});
 $('retry-ai').addEventListener('click', () => unwrap($('moments').value.trim() || SAMPLES.maya));
 document.addEventListener('keydown', (e) => {
   if ($('screen-story').classList.contains('hidden')) return;

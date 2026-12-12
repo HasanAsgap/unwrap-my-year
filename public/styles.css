@@ -148,3 +148,25 @@ button.primary, button.secondary { display:block; width:100%; margin-top:10px; f
   .gift, .gift-lid, .spark, #loading-fill { animation:none; }
   .spark { opacity:.7; }
 }
+
+/* Neon round 12 Dec: persona chips, directional slide-fade, foil tilt, confetti */
+.persona-label { font-weight:700; margin:18px 0 0; }
+.chips.personas button { font-weight:700; border-color:var(--accent-2); background:#f3efff; }
+.chips.personas button:hover { background:var(--accent-2); color:#fff; }
+.chips.personas button:disabled { opacity:.45; }
+.card { position:relative; overflow:hidden; transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .18s ease-out; }
+.card::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.55;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,30%), rgba(255,255,255,.34), rgba(255,255,255,0) 62%); }
+.card.active.enter-next { animation:card-next .38s ease backwards; }
+.card.active.enter-prev { animation:card-prev .38s ease backwards; }
+@keyframes card-next { from { opacity:0; transform:translateX(46px) scale(.985); } to { opacity:1; transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); } }
+@keyframes card-prev { from { opacity:0; transform:translateX(-46px) scale(.985); } to { opacity:1; transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); } }
+.confetti { position:fixed; top:-14px; width:9px; height:15px; border-radius:2px; z-index:50; pointer-events:none;
+  animation:confetti-fall 1.6s ease-in forwards; }
+@keyframes confetti-fall { to { transform:translate(var(--drift,0), 88vh) rotate(var(--spin,360deg)); opacity:0; } }
+#cards { touch-action:pan-y; }
+@media (prefers-reduced-motion: reduce) {
+  .card, .card.active.enter-next, .card.active.enter-prev { animation:none; transition:none; transform:none; }
+  .card::after { display:none; }
+  .confetti { display:none; }
+}

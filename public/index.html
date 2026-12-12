@@ -30,15 +30,16 @@
         <p class="tagline">Spotify Wrapped knows your music. GitHub Wrapped knows your commits.
         This one knows <em>your actual year</em> — because you tell it.</p>
       </header>
-      <label for="moments">What happened this year?</label>
+      <p class="persona-label">No story handy? One click, full story:</p>
+      <div class="chips personas">
+        <button type="button" data-persona="chaotic">⚡ Chaotic Builder</button>
+        <button type="button" data-persona="comeback">🌱 Quiet Comeback</button>
+        <button type="button" data-persona="plottwist">🎭 Plot-Twist Year</button>
+      </div>
+      <label for="moments">Or tell your own year — what happened?</label>
       <textarea id="moments" rows="10" placeholder="January: quit my job to build an app…
 February: first user signed up. It was my mum…
 March: rewrote the whole backend at 3am…"></textarea>
-      <div class="chips">
-        <button data-sample="maya">A year of building</button>
-        <button data-sample="dani">A year of learning</button>
-        <button data-sample="sari">A year of family</button>
-      </div>
       <button id="unwrap-btn" class="primary">Unwrap my year →</button>
       <button id="try-sample-btn" class="secondary">Try Maya's year, no typing</button>
       <p class="privacy">Your words are sent once to the AI to write your story, and never stored. No login, no account.</p>
@@ -83,10 +84,11 @@ March: rewrote the whole backend at 3am…"></textarea>
       </div>
       <div class="share-actions">
         <button id="copy-link">Copy story link</button>
-        <button id="download-card">Download card (PNG)</button>
+        <button id="download-card">Save share card (PNG)</button>
+        <button id="copy-blurb">Copy share blurb</button>
         <button id="again">Unwrap another year</button>
       </div>
-      <p class="hint">Tap the card or use ← → keys. Your story link reopens this exact story with no new AI call.</p>
+      <p class="hint">Tap, swipe, or use ← → keys. Your story link reopens this exact story with no new AI call.</p>
     </section>
 
     <!-- Screen 4: error -->

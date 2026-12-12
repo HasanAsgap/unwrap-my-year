@@ -36,6 +36,34 @@ data. Shareable story link + downloadable 1080×1920 story card.
   Total cash $10.000. Judges: Netlify CEO Matt Biilmann + CPO Wade Wegner —
   creativity / use of primitive / polish, equal weight.
 
+## Use of Netlify Primitives
+
+Only what is actually live in production — nothing claimed that the app
+does not run on:
+
+- **Netlify AI Gateway (core primitive).** Every word of every story is
+  written through the gateway: one structured call to a Gemini model
+  (`gemini-3.1-flash-lite`) returns the headline, 5 defining moments,
+  3 themes, 3 awards, the mood arc, and 3 quests. No provider keys in the
+  repo — Netlify injects the credentials at runtime. Remove the gateway
+  and there is no app; there is no other data source.
+- **Netlify Functions.** `netlify/functions/unwrap.js` is the only place
+  the gateway is called from: it validates input, rate-limits per IP
+  (20 wraps/hour), builds the prompt, parses/normalizes the model's JSON,
+  and fails gracefully to an honest offline draft if the gateway is
+  unreachable — never a dead screen.
+- **Netlify static hosting + CDN.** The whole frontend (`public/`) is
+  served from Netlify's CDN: landing, 12-card story player, canvas share
+  card, and the 1200×630 `og.png`. Shared story links carry the story in
+  the URL hash, so reopening one costs zero AI calls and zero storage.
+- **Git-based continuous deployment.** Push to `main` on GitHub
+  auto-deploys production on Netlify (verified live ~30s after push);
+  `netlify.toml` carries the publish dir, functions dir, and security
+  headers as code.
+- **Deliberately NOT used: Netlify Database / Blobs.** "Never stored" is
+  the product promise — the user's year is sent once to the gateway and
+  kept nowhere. The share link lives in the URL, not in a database.
+
 ## Files
 
 - `docs/RESEARCH.md` — rules (verified), field + GitHub findings, primitive docs
