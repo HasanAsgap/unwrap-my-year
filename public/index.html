@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Unwrap My Year — your year, retold by an AI agent</title>
   <meta name="description" content="Paste your year's moments and an AI agent retells your 2026 as a story you can share. No login. No storage. Built for Netlify Unwrapped." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Unwrap My Year — your year, retold by an AI agent" />
+  <meta property="og:description" content="Paste your year's moments and an AI agent retells your 2026 as a story you can share. No login. No storage." />
+  <meta property="og:url" content="https://unwrap-my-year.netlify.app/" />
+  <meta property="og:site_name" content="Unwrap My Year" />
+  <meta property="og:image" content="https://unwrap-my-year.netlify.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Unwrap My Year — your year, retold by an AI agent" />
+  <meta name="twitter:description" content="Paste your year's moments and an AI agent retells your 2026 as a story you can share. No login. No storage." />
+  <meta name="twitter:image" content="https://unwrap-my-year.netlify.app/og.png" />
+  <meta name="theme-color" content="#ff5c39" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -28,6 +42,14 @@ March: rewrote the whole backend at 3am…"></textarea>
       <button id="unwrap-btn" class="primary">Unwrap my year →</button>
       <button id="try-sample-btn" class="secondary">Try Maya's year, no typing</button>
       <p class="privacy">Your words are sent once to the AI to write your story, and never stored. No login, no account.</p>
+      <div class="preview" aria-label="What you get">
+        <p class="preview-title">12 cards, written from your words:</p>
+        <div class="preview-cards">
+          <article class="preview-card pc1"><p class="kicker">Your 2026 in one line</p><h3>From Mum's support ticket to rent-covering success</h3></article>
+          <article class="preview-card pc2"><p class="kicker">Award</p><h3>The Showed-Up Award</h3><p>Funny, specific, and true to your input.</p></article>
+          <article class="preview-card pc3"><p class="kicker">Your 2027 quests</p><h3>Three quests, each with a first step</h3><p>Plus 5 defining moments, themes &amp; your mood arc.</p></article>
+        </div>
+      </div>
     </section>
 
     <!-- Screen 2: unwrapping (loading) -->
@@ -51,6 +73,7 @@ March: rewrote the whole backend at 3am…"></textarea>
         <button id="download-card">Download card (PNG)</button>
         <button id="again">Unwrap another year</button>
       </div>
+      <p class="hint">Tap the card or use ← → keys. Your story link reopens this exact story with no new AI call.</p>
     </section>
 
     <!-- Screen 4: error -->

@@ -1,8 +1,9 @@
 # Unwrap My Year — Netlify Unwrapped Track 2
 
-**Status:** v1 BUILD SELESAI (8 Des 2026, 02:00 WIB) — frontend lengkap, 9/9 test lolos,
-smoke test `netlify dev --offline` lolos. Menunggu: aktivasi akun Netlify oleh AL
-(verifikasi email) → deploy produksi pertama → submit.
+**Status:** LIVE di https://unwrap-my-year.netlify.app/ sejak 8 Des 2026
+(tim HASAN ASGAP, slug aldyfitry67, Free, AI Gateway aktif; "Try Maya's
+year" 12 kartu <15 dtk terverifikasi). Belum submit — submit 14 Des,
+deadline 15 Des 14:59 WIB, pemenang 18 Des. Poles 13 Des.
 **Entrant:** HASAN ASGAP — aldyfitry67@gmail.com — solo. Budget $0 (Netlify free plan).
 
 ## The concept (one line)
@@ -48,10 +49,10 @@ data. Shareable story link + downloadable 1080×1920 story card.
 
 ## What this is NOT (yet)
 
-No Netlify deploy, no submission, no X post, no money spent.
-The Netlify site gets created after AL activates the account (the app must be
-new, created on or after 1 Dec 2026 — and Track 2 runs 8–14 Dec).
-Repo: https://github.com/HasanAsgap/unwrap-my-year (v1 pushed 8 Des 2026).
+No submission yet, no X post, no money spent. Deployed live 8 Des 2026.
+Repo: https://github.com/HasanAsgap/unwrap-my-year
+Catatan: scaffold lokal bisa tertinggal dari repo/live (live berisi OG tags
+commit 72d70ce) — sinkronkan dari repo sebelum deploy apa pun.
 
 ## v1 build notes (8 Des 2026 — rival sweep)
 

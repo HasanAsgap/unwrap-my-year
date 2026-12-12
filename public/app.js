@@ -199,6 +199,11 @@ function updateProgress() {
   const cards = $('cards').children;
   for (let i = 0; i < cards.length; i++) {
     cards[i].style.display = i === cardIndex ? 'block' : 'none';
+    cards[i].classList.remove('active');
+  }
+  if (cards[cardIndex]) {
+    void cards[cardIndex].offsetWidth; // restart enter animation
+    cards[cardIndex].classList.add('active');
   }
   $('prev-card').disabled = cardIndex === 0;
   $('next-card').textContent = cardIndex === cardCount - 1 ? 'Finish' : 'Next →';
@@ -235,24 +240,34 @@ function downloadCard() {
     if (line) { ctx.fillText(line, x, y); y += lineH; }
     return y;
   };
-  let y = 180;
-  ctx.font = 'bold 44px system-ui, sans-serif';
-  ctx.fillText('UNWRAP MY YEAR · 2026', 80, y); y += 120;
-  y = wrap(currentStory.headline, 80, y, W - 160, 92, 'bold 72px system-ui, sans-serif');
-  y += 60;
-  (currentStory.moments || []).slice(0, 3).forEach((m) => {
-    ctx.font = 'bold 40px system-ui, sans-serif';
-    ctx.fillText('✦ ' + m.title, 80, y); y += 56;
-    y = wrap(m.line, 80, y, W - 160, 52, '36px system-ui, sans-serif');
-    y += 40;
+  let y = 150;
+  ctx.font = 'bold 42px system-ui, sans-serif';
+  ctx.fillText('UNWRAP MY YEAR · 2026', 80, y); y += 105;
+  y = wrap(currentStory.headline, 80, y, W - 160, 84, 'bold 66px system-ui, sans-serif');
+  y += 36;
+  if ((currentStory.themes || []).length) {
+    y = wrap(currentStory.themes.join('  ·  '), 80, y, W - 160, 48, 'bold 36px system-ui, sans-serif');
+    y += 28;
+  }
+  ctx.font = 'bold 34px system-ui, sans-serif';
+  ctx.fillText('FIVE DEFINING MOMENTS', 80, y); y += 58;
+  (currentStory.moments || []).slice(0, 5).forEach((m, i) => {
+    y = wrap((i + 1) + '. ' + m.title, 80, y, W - 160, 50, 'bold 38px system-ui, sans-serif');
+    y += 8;
   });
-  (currentStory.awards || []).slice(0, 1).forEach((a) => {
+  y += 24;
+  (currentStory.awards || []).slice(0, 2).forEach((a) => {
+    y = wrap('🏆 ' + a.name, 80, y, W - 160, 50, 'bold 38px system-ui, sans-serif');
+    y += 6;
+  });
+  if ((currentStory.moodArc || []).length) {
     y += 20;
-    ctx.font = 'bold 40px system-ui, sans-serif';
-    ctx.fillText('🏆 ' + a.name, 80, y);
-  });
-  ctx.font = '32px system-ui, sans-serif';
-  ctx.fillText('unwrap-my-year.netlify.app', 80, H - 100);
+    y = wrap('Mood arc: ' + currentStory.moodArc.map((q) => q.mood).join(' → '), 80, y, W - 160, 48, '36px system-ui, sans-serif');
+  }
+  ctx.font = 'bold 32px system-ui, sans-serif';
+  ctx.fillText('unwrap-my-year.netlify.app', 80, H - 90);
+  ctx.font = '30px system-ui, sans-serif';
+  ctx.fillText('Powered by the Netlify AI Gateway', 80, H - 42);
   const a = document.createElement('a');
   a.download = 'my-2026-unwrapped.png';
   a.href = canvas.toDataURL('image/png');

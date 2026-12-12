@@ -1,8 +1,17 @@
 # SUBMIT — Netlify Unwrapped, Track 2 (siap diisi ke form)
 
 Submit di: https://www.netlify.com/unwrapped/submit/
-Deadline: 14 Des 23:59 PT = 15 Des 14:59 WIB. Jangan deploy produksi baru
-sesudah submit sampai pemenang diumumkan (18 Des).
+Deadline: 14 Des 23:59 PT = 15 Des 14:59 WIB. Pemenang 18 Des.
+Entrant: HASAN ASGAP — aldyfitry67@gmail.com — solo.
+
+## Aturan update (resmi, dicek ulang 12 Des 2026)
+- Boleh terus deploy produksi SESUDAH submit sampai deadline
+  14 Des 23:59 PT; yang dinilai deploy produksi terakhir sebelum deadline.
+  (FAQ resmi netlify.com/unwrapped + Official Rules §6.)
+- SESUDAH deadline sampai pemenang diumumkan 18 Des: JANGAN deploy
+  produksi baru — bisa dinilai dari deploy history atau didiskualifikasi.
+- App harus tetap publik + gratis s.d. 31 Des 2026. Entri bahasa Inggris.
+  Satu app per tema. Indonesia tidak masuk daftar negara terlarang (§2).
 
 ## Field form (copy-paste)
 
@@ -12,10 +21,10 @@ sesudah submit sampai pemenang diumumkan (18 Des).
   Unwrap My Year knows your actual year — because you tell it.
 - **Theme:** Year in review
 - **Netlify primitive used:** Netlify AI Gateway
-- **Live site URL:** https://unwrap-my-year.netlify.app/ (TARGET — belum live,
-  dibuat sesudah akun AL aktif)
+- **Live site URL:** https://unwrap-my-year.netlify.app/ (LIVE sejak 8 Des)
 - **Test username / password:** (kosong — tidak ada login)
-- **Team slug:** (isi dari Netlify dashboard AL saat site dibuat)
+- **Team slug:** aldyfitry67 (tim HASAN ASGAP, Free)
+- **Code link (opsional):** https://github.com/HasanAsgap/unwrap-my-year
 
 ## Yang harus dicoba juri (60 detik)
 
@@ -25,14 +34,19 @@ sesudah submit sampai pemenang diumumkan (18 Des).
    card (PNG 1080×1920).
 3. Buka story link di tab baru: cerita yang sama tampil TANPA panggilan AI.
 
-## Checklist sebelum submit (semua harus ✓)
+## Checklist sebelum submit
 
-- [ ] Akun Netlify AL aktif (klik "Verify your email" di Gmail)
-- [ ] Site `unwrap-my-year` dibuat (tim credit-based free; JANGAN switch tim
-      legacy — buat tim baru bila perlu)
-- [ ] Deploy produksi #1 (shell) → gateway aktif
-- [ ] Deploy produksi #2 (v1 ini) → "Try Maya's year" <15 dtk, live
-- [ ] Share link dibuka tanpa AI call (cek network)
-- [ ] PNG card terunduh 1080×1920
-- [ ] Input kosong + tipis ditangani
-- [ ] TIDAK ADA deploy produksi sesudah submit
+- [x] Akun Netlify aktif + terverifikasi (8 Des), tim HASAN ASGAP Free
+- [x] Site `unwrap-my-year` live publik, AI Gateway aktif
+- [x] "Try Maya's year" 12 kartu <15 dtk (terverifikasi 8 Des)
+- [x] Share link tanpa AI call; PNG 1080×1920 terunduh (8 Des)
+- [ ] Poles 13 Des: og:image 1200×630, PNG card upgrade, transisi kartu,
+      preview landing (lihat BEDAH-100-20261210.md di goal hidden_files)
+- [ ] Submit 14 Des ~11:00 WIB (browser, login aldyfitry67 email+sandi)
+- [ ] TIDAK ADA deploy produksi sesudah 15 Des 14:59 WIB s.d. 18 Des
+
+## Peringatan sinkronisasi (12 Des 2026)
+Scaffold lokal ini TERTINGGAL dari repo/live: live sudah berisi OG tags
+(commit 72d70ce) yang tidak ada di public/index.html lokal. JANGAN deploy
+dari scaffold lokal tanpa sinkron dulu dari repo HasanAsgap/unwrap-my-year
+— bisa menghapus OG tags yang sudah live.
