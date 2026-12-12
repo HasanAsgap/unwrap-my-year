@@ -53,9 +53,18 @@ March: rewrote the whole backend at 3am…"></textarea>
     </section>
 
     <!-- Screen 2: unwrapping (loading) -->
-    <section id="screen-loading" class="screen hidden">
-      <div class="unwrap-anim">✦</div>
+    <section id="screen-loading" class="screen hidden" aria-live="polite">
+      <div class="gift" aria-hidden="true">
+        <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
+        <div class="gift-lid"><div class="gift-bow"></div></div>
+        <div class="gift-box"><div class="gift-ribbon"></div></div>
+      </div>
       <p id="loading-line">Reading your year…</p>
+      <div class="loading-bar" aria-hidden="true"><div id="loading-fill"></div></div>
+      <div class="loading-steps" id="loading-steps" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p class="loading-note">The AI Gateway is writing your 12 cards — usually under 15 seconds.</p>
     </section>
 
     <!-- Screen 3: story cards -->
@@ -63,6 +72,10 @@ March: rewrote the whole backend at 3am…"></textarea>
       <p id="draft-banner" class="draft-banner hidden">AI Gateway unreachable — this is a draft built from your own words.
         <button id="retry-ai" class="link-btn">Try the full AI story again</button></p>
       <div id="progress"></div>
+      <div class="dots-row">
+        <div id="progress-dots" aria-label="Story cards"></div>
+        <p id="card-counter" aria-live="polite"></p>
+      </div>
       <div id="cards"></div>
       <div class="story-actions">
         <button id="prev-card">← Back</button>

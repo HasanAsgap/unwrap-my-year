@@ -111,3 +111,40 @@ button.primary, button.secondary { display:block; width:100%; margin-top:10px; f
 #progress > div { transition:width .35s ease; }
 .hint { font-size:.85rem; opacity:.65; }
 @media (prefers-reduced-motion: reduce) { .card.active { animation:none; } .unwrap-anim { animation:none; } }
+
+/* P1 polish 12 Dec: gift-unwrap loading visual + progress dots */
+#screen-loading { text-align:center; padding-top:12vh; }
+.gift { position:relative; width:132px; height:132px; margin:0 auto 8px; animation:gift-wiggle 1.6s ease-in-out infinite; }
+.gift-box { position:absolute; left:16px; bottom:6px; width:100px; height:78px; border-radius:10px;
+  background:linear-gradient(135deg,#ff5c39,#ff9a3d); box-shadow:0 16px 32px rgba(255,92,57,.35); overflow:hidden; }
+.gift-ribbon { position:absolute; left:50%; top:0; width:18px; height:100%; transform:translateX(-50%); background:#7c5cff; }
+.gift-lid { position:absolute; left:8px; bottom:80px; width:116px; height:26px; border-radius:8px; z-index:2;
+  background:linear-gradient(135deg,#7c5cff,#b04dff); transform-origin:12% 100%;
+  animation:lid-pop 1.6s ease-in-out infinite; box-shadow:0 8px 18px rgba(124,92,255,.35); }
+.gift-bow { position:absolute; left:50%; top:-16px; width:34px; height:20px; transform:translateX(-50%);
+  border:6px solid #ff3d81; border-radius:50%; border-bottom:none; }
+.spark { position:absolute; color:#ff9a3d; font-size:1.3rem; opacity:0; animation:spark-rise 1.6s ease-out infinite; }
+.spark.s1 { left:8px; top:18px; } .spark.s2 { right:4px; top:6px; animation-delay:.45s; color:#7c5cff; }
+.spark.s3 { left:52px; top:-6px; animation-delay:.9s; color:#00b39a; }
+@keyframes gift-wiggle { 0%,100%{transform:rotate(-2deg)} 50%{transform:rotate(2deg) translateY(-4px)} }
+@keyframes lid-pop { 0%,55%,100%{transform:rotate(0) translateY(0)} 72%{transform:rotate(-24deg) translateY(-16px)} }
+@keyframes spark-rise { 0%{opacity:0; transform:translateY(10px) scale(.6)} 35%{opacity:1} 100%{opacity:0; transform:translateY(-22px) scale(1.15)} }
+#loading-line { font-size:1.25rem; font-weight:700; min-height:1.6em; margin:14px 0 16px; }
+.loading-bar { height:8px; max-width:340px; margin:0 auto; background:#e5ddd2; border-radius:99px; overflow:hidden; }
+#loading-fill { height:100%; width:16%; border-radius:99px; transition:width .6s ease;
+  background:linear-gradient(90deg,#ff5c39,#ff3d81,#7c5cff); background-size:200% 100%; animation:fill-shimmer 1.4s linear infinite; }
+@keyframes fill-shimmer { to { background-position:200% 0; } }
+.loading-steps { display:flex; gap:8px; justify-content:center; margin-top:14px; }
+.loading-steps span { width:10px; height:10px; border-radius:50%; background:#e5ddd2; transition:all .3s ease; }
+.loading-steps span.on { background:var(--accent); transform:scale(1.25); }
+.loading-note { font-size:.88rem; opacity:.65; margin-top:14px; }
+.dots-row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:-4px 0 12px; }
+#progress-dots { display:flex; flex-wrap:wrap; gap:6px; }
+#progress-dots .dot { width:11px; height:11px; padding:0; border:none; border-radius:50%; background:#e0d4c2; transition:all .25s ease; }
+#progress-dots .dot.done { background:#ffb59d; }
+#progress-dots .dot.on { background:var(--accent); transform:scale(1.45); box-shadow:0 0 0 3px rgba(255,92,57,.22); }
+#card-counter { margin:0; font-size:.82rem; font-weight:700; opacity:.6; white-space:nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .gift, .gift-lid, .spark, #loading-fill { animation:none; }
+  .spark { opacity:.7; }
+}
